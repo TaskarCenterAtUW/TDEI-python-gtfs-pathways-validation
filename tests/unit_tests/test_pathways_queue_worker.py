@@ -32,6 +32,12 @@ class TestPathwaysQueueWorker(unittest.TestCase):
             }
         }
 
+    def test_init_configures_process_callback_execution(self):
+        import os
+        self.assertEqual(os.environ.get('TOPIC_CALLBACK_EXECUTION_MODE'), 'process')
+        self.assertEqual(os.environ.get('TOPIC_CALLBACK_PROCESS_START_METHOD'), 'fork')
+        self.assertEqual(os.environ.get('TOPIC_CALLBACK_PROCESS_FALLBACK_MODE'), 'error')
+
     @patch('src.pathways_queue_worker.QueueMessage')
     @patch('src.pathways_queue_worker.FileUploadMsg')
     def test_subscribe_with_valid_message(self, mock_request_message, mock_queue_message):
